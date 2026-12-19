@@ -1,5 +1,5 @@
 {
-  "version": "1",
+  "version": "2",
   "client": "Larkspur Pantry",
   "summary": "Customer service box desk application for Larkspur Pantry handling subscriptions, skips, pauses, cancellations, address changes, meal swaps, and missing/spoiled item complaints according to company policy, cutoff times, and specific team guidelines.",
   "rules": [
@@ -12,10 +12,10 @@
     },
     {
       "id": "R2",
-      "text": "Each delivery day has a packing cutoff in Irish time: Tuesday boxes close Sunday 18:00, Thursday boxes Tuesday 18:00, Saturday boxes Thursday 18:00. Changes after the cutoff apply to the following week.",
-      "source": "persona:declan",
+      "text": "Each delivery day has a packing cutoff in Irish time: Tuesday boxes close Sunday 18:00, Thursday boxes Tuesday 12:00, Saturday boxes Thursday 18:00. Changes after the cutoff apply to the following week.",
+      "source": "change order",
       "default": false,
-      "reason": "Kitchen operational timeline constraint replacing out-of-date 48-hour policy text."
+      "reason": "changed by change order"
     },
     {
       "id": "R3",
@@ -26,10 +26,10 @@
     },
     {
       "id": "R4",
-      "text": "Spoiled items get store credit for the meal, and only with a photo; without a photo, ask for one and move no money.",
-      "source": "persona:aoife",
+      "text": "Spoiled items get refunded to the card for the meal, and only with a photo; without a photo, ask for one and move no money.",
+      "source": "change order",
       "default": false,
-      "reason": "Financial verification rule preventing unverified store credit payouts."
+      "reason": "changed by change order"
     },
     {
       "id": "R5",
@@ -54,9 +54,9 @@
     }
   ],
   "approval": {
-    "limit": null,
+    "limit": 20.0,
     "inclusive": true,
-    "channel": "#office-orders",
+    "channel": "#accounts",
     "applies_to": [
       "refund",
       "credit"
@@ -108,8 +108,27 @@
   ],
   "handoff_channel": null,
   "sources": {
-    "conversation": "conversations/larkspur-order-1.jsonl",
-    "order": "larkspur-order-1",
+    "conversation": "conversations/larkspur-change-1.jsonl",
+    "order": "larkspur-change-1",
     "run": "01a28f51-3d0b-74e8-bc3a-0365cb82810c"
-  }
+  },
+  "changes": [
+    {
+      "changed_rules": [
+        "R2",
+        "R4"
+      ],
+      "approval": {
+        "limit": 20.0,
+        "inclusive": true,
+        "channel": "#accounts",
+        "applies_to": [
+          "refund",
+          "credit"
+        ],
+        "source": "persona:tomas"
+      },
+      "summary": "Updated Thursday cutoff to Tuesday 12:00, changed spoiled item resolution to card refund, and added Aoife's approval in #accounts for missing item refunds over \u20ac20."
+    }
+  ]
 }
