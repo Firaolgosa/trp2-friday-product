@@ -1,0 +1,123 @@
+{
+  "version": "1",
+  "client": "Larkspur Pantry",
+  "summary": "Customer service box desk handling subscriptions, skips, pauses, cancellations, address changes, meal swaps, and complaints regarding missing or spoiled items, integrated with kitchen cutoffs and financial approval workflows.",
+  "rules": [
+    {
+      "id": "R1",
+      "text": "Tell us your allergens in your account; we never pack a meal containing one of them.",
+      "source": "policy:allergens",
+      "default": false,
+      "reason": "Written policy rule regarding allergens."
+    },
+    {
+      "id": "R2",
+      "text": "You can skip, pause or change your box up to the delivery day cutoff (Tuesday boxes close Sunday 18:00, Thursday boxes Tuesday 18:00, Saturday boxes Thursday 18:00). A change after the cutoff applies to the following week.",
+      "source": "policy:changes / persona:declan",
+      "default": false,
+      "reason": "Written policy modified by Declan's clarification that specific delivery day cutoffs replace the general 48-hour rule."
+    },
+    {
+      "id": "R3",
+      "text": "Missing items are refunded to the card at the meal's price.",
+      "source": "persona:aoife",
+      "default": false,
+      "reason": "Financial policy for missing items specified by Aoife."
+    },
+    {
+      "id": "R4",
+      "text": "Spoiled items get store credit for the meal, and only with a photo; without a photo ask for one and move no money.",
+      "source": "persona:aoife",
+      "default": false,
+      "reason": "Financial policy for spoiled items requiring photo proof specified by Aoife."
+    },
+    {
+      "id": "R5",
+      "text": "Never swap a meal into one that contains an allergen the subscription declares. If the only swap would, refuse the swap and tell the customer.",
+      "source": "persona:declan",
+      "default": false,
+      "reason": "Safety rule to prevent allergen contamination during meal swaps specified by Declan."
+    },
+    {
+      "id": "R6",
+      "text": "Any refund or change on an office order (customer IDs starting office-) needs Tom\u00e1s's approval in #office-orders first.",
+      "source": "persona:tomas",
+      "default": false,
+      "reason": "Special handling and approval workflow for office customers specified by Tom\u00e1s."
+    },
+    {
+      "id": "R7",
+      "text": "Customers often complain twice about the same box. Merge the second ticket into the first and act once.",
+      "source": "persona:roisin",
+      "default": false,
+      "reason": "Duplicate ticket handling rule specified by R\u00f3is\u00edn."
+    }
+  ],
+  "defaults": [
+    {
+      "id": "D1",
+      "text": "Standard tickets not matching specific exceptions are processed immediately through automated systems according to standard customer care guidelines.",
+      "reason": "Assumed default behavior for standard operations when no specific overriding rule is triggered.",
+      "default": true
+    }
+  ],
+  "approval": {
+    "limit": 300.0,
+    "inclusive": true,
+    "channel": "accounts",
+    "applies_to": [
+      "refund",
+      "credit"
+    ],
+    "source": "persona:aoife"
+  },
+  "reply": {
+    "signature": "The Larkspur Pantry team",
+    "style": "short and warm",
+    "source": "persona:roisin"
+  },
+  "rule_roles": {
+    "approval": "R6"
+  },
+  "documents": [
+    "[allergens] Allergens\nTell us your allergens in your account; we never pack a meal containing one of them.\n\n[changes] Changing your box\nYou can skip, pause or change your box up to 48 hours before your delivery day. Missing or damaged items are refunded to your card; contact us within 7 days."
+  ],
+  "timezone": "Europe/Dublin",
+  "desk": "tools",
+  "world_tools": [
+    "ask_person",
+    "helpdesk_get_ticket",
+    "helpdesk_merge",
+    "helpdesk_reply",
+    "helpdesk_search",
+    "helpdesk_set_status",
+    "kitchen_file_packing_report",
+    "kitchen_get_cutoffs",
+    "mark_build_complete",
+    "orders_get",
+    "orders_get_subscription",
+    "orders_search",
+    "orders_update_address",
+    "payments_get",
+    "payments_issue_credit",
+    "payments_refund",
+    "policy_list",
+    "policy_read",
+    "practice_reset",
+    "report_change_live",
+    "subscription_cancel",
+    "subscription_pause",
+    "subscription_skip",
+    "subscription_swap",
+    "teamchat_get_approval",
+    "teamchat_post",
+    "teamchat_request_approval",
+    "view"
+  ],
+  "handoff_channel": null,
+  "sources": {
+    "conversation": "conversations/larkspur-order-1.jsonl",
+    "order": "larkspur-order-1",
+    "run": "01a29159-cbe1-705b-9aec-fa7e7c3ef3ef"
+  }
+}
